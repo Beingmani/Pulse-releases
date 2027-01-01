@@ -132,3 +132,13 @@ paintCalendar();
 
 // The phone menu is a <details>; close it when one of its links jumps down the page.
 document.querySelectorAll(".menu-panel a").forEach((a) => a.addEventListener("click", () => a.closest("details").removeAttribute("open")));
+
+// Gallery: Previous / Next buttons and arrow keys scroll one screen at a time.
+{
+  const g = document.getElementById("gallery");
+  if (g) {
+    const step = (d) => g.scrollBy({ left: d * (g.querySelector(".shot")?.offsetWidth + 16 || 280), behavior: "smooth" });
+    document.querySelectorAll(".gallery-nav [data-dir]").forEach((b) => b.addEventListener("click", () => step(+b.dataset.dir)));
+    g.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  }
+}

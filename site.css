@@ -4,8 +4,8 @@
    src/categoryColors.json; in dark mode the soft fills are mixed with the page and the deep text is lightened. */
 
 :root {
-  --accent-light: #1b4ed8; --accent-dark: #6b93f6;
-  --on-accent-light: #fff; --on-accent-dark: #0a0a0a;
+  --accent-light: #6a3df0; --accent-dark: #8f6bff;
+  --on-accent-light: #fff; --on-accent-dark: #fff;
 
   --great: #3DBE8B; --great-soft: #D6F3E6; --great-deep: #0F6B47;
   --good: #3DB4EE; --good-soft: #D9F0FC; --good-deep: #0B6A99;
@@ -191,3 +191,48 @@ a.tile:hover { border-color: var(--line-strong); background: color-mix(in srgb, 
 .btn.soon { cursor: default; opacity: .75; }
 .btn.soon small { font-size: .75em; opacity: .8; margin-left: .35em; }
 .cta-strip .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ==== Redesign (Dec 2026): the app's look. Violet primary, a tall violet glow with a halftone dot texture at the top
+   of each page (fading out before content), Outfit ExtraBold caps for titles like the store art, dark #0B0B0D /
+   #161618 surfaces and a tinted off-white light mode. ============================================================ */
+@font-face { font-family: "Outfit"; src: url(fonts/Outfit-ExtraBold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+:root {
+  --bg: #f4f2f9; --card: #ffffff; --secondary: #e6e1f2; --muted: #ece8f6; --border: #d9d2ea;
+  --display: "Outfit", var(--font);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b0b0d; --card: #161618; --secondary: #1c1c1f; --muted: #1c1c1f; --muted-fg: #a19cab;
+          --surface: #131315; --surface-2: #1c1c1f; --surface-3: #26252b; }
+}
+body { position: relative; display: flow-root; }  /* flow-root: the canvas margin no longer collapses through body, so the glow starts at the very top */
+body::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 760px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle, color-mix(in srgb, #fff 22%, transparent) 1px, transparent 1.6px) 0 0 / 7px 7px,
+    radial-gradient(120% 90% at 50% -10%, #7c4dff 0%, #452694 34%, #170f2b 62%, var(--bg) 88%);
+  -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent);
+}
+@media (prefers-color-scheme: light) {
+  body::before { background:
+    radial-gradient(circle, color-mix(in srgb, #6a3df0 16%, transparent) 1px, transparent 1.6px) 0 0 / 7px 7px,
+    radial-gradient(120% 90% at 50% -10%, #b9a3ff 0%, #d9ccff 38%, var(--bg) 80%); }
+}
+.hero, .page-head { color: var(--fg); }
+@media (prefers-color-scheme: dark) { .hero .lede, .page-head p { color: #d4cce8; } }
+h1.display, .display, .section-head h2, h2.title, .page-head h1 {
+  font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.98;
+}
+.prose h2 { font-family: var(--display); font-weight: 800; letter-spacing: 0; }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.badge-pill { background: color-mix(in srgb, var(--card) 70%, transparent); }
+.nav { background: color-mix(in srgb, var(--card) 88%, transparent); }
+.card, .panel, .cal, .stage, .tile { background: var(--card); }
+
+/* Gallery of the App Store screens: a native sideways scroller with buttons and arrow keys. */
+.gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; scrollbar-width: none; }
+.gallery::-webkit-scrollbar { display: none; }
+.shot { flex: 0 0 clamp(200px, 26vw, 260px); margin: 0; scroll-snap-align: start; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); }
+.gallery-nav { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+.gallery-nav .iconbtn { width: 44px; height: 44px; }
+.frame { background: transparent; }
