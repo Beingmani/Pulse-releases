@@ -186,3 +186,8 @@ a.tile:hover { border-color: var(--line-strong); background: color-mix(in srgb, 
   .tile .icon { grid-row: span 2; margin: 0; }
   .prose a { overflow-wrap: anywhere; }
 }
+
+/* ---- App Store button before launch: a quiet "Coming soon" label ---- */
+.btn.soon { cursor: default; opacity: .75; }
+.btn.soon small { font-size: .75em; opacity: .8; margin-left: .35em; }
+.cta-strip .actions { display: flex; flex-wrap: wrap; gap: 10px; }
